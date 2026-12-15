@@ -32,12 +32,21 @@
             btnLoad = new Button();
             dgvItems = new DataGridView();
             textBox1 = new TextBox();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            label4 = new Label();
+            txtCode = new TextBox();
+            txtName = new TextBox();
+            txtCategory = new TextBox();
+            txtPrice = new TextBox();
+            btnAdd = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvItems).BeginInit();
             SuspendLayout();
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(417, 35);
+            btnLoad.Location = new Point(431, 56);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(142, 23);
             btnLoad.TabIndex = 0;
@@ -48,23 +57,107 @@
             // dgvItems
             // 
             dgvItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvItems.Location = new Point(68, 93);
+            dgvItems.Location = new Point(202, 259);
             dgvItems.Name = "dgvItems";
-            dgvItems.Size = new Size(650, 327);
+            dgvItems.Size = new Size(371, 137);
             dgvItems.TabIndex = 1;
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(189, 35);
+            textBox1.Location = new Point(207, 56);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(195, 23);
             textBox1.TabIndex = 2;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(235, 115);
+            label1.Name = "label1";
+            label1.Size = new Size(55, 15);
+            label1.TabIndex = 3;
+            label1.Text = "품목코드";
+            label1.Click += label1_Click;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(235, 146);
+            label2.Name = "label2";
+            label2.Size = new Size(55, 15);
+            label2.TabIndex = 4;
+            label2.Text = "품목이름";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(235, 179);
+            label3.Name = "label3";
+            label3.Size = new Size(55, 15);
+            label3.TabIndex = 5;
+            label3.Text = "분류번호";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(245, 211);
+            label4.Name = "label4";
+            label4.Size = new Size(31, 15);
+            label4.TabIndex = 6;
+            label4.Text = "단가";
+            // 
+            // txtCode
+            // 
+            txtCode.Location = new Point(340, 112);
+            txtCode.Name = "txtCode";
+            txtCode.Size = new Size(100, 23);
+            txtCode.TabIndex = 7;
+            // 
+            // txtName
+            // 
+            txtName.Location = new Point(340, 146);
+            txtName.Name = "txtName";
+            txtName.Size = new Size(100, 23);
+            txtName.TabIndex = 8;
+            // 
+            // txtCategory
+            // 
+            txtCategory.Location = new Point(340, 179);
+            txtCategory.Name = "txtCategory";
+            txtCategory.Size = new Size(100, 23);
+            txtCategory.TabIndex = 9;
+            // 
+            // txtPrice
+            // 
+            txtPrice.Location = new Point(340, 208);
+            txtPrice.Name = "txtPrice";
+            txtPrice.Size = new Size(100, 23);
+            txtPrice.TabIndex = 10;
+            // 
+            // btnAdd
+            // 
+            btnAdd.Location = new Point(466, 211);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(75, 23);
+            btnAdd.TabIndex = 11;
+            btnAdd.Text = "등록";
+            btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnAdd);
+            Controls.Add(txtPrice);
+            Controls.Add(txtCategory);
+            Controls.Add(txtName);
+            Controls.Add(txtCode);
+            Controls.Add(label4);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(textBox1);
             Controls.Add(dgvItems);
             Controls.Add(btnLoad);
@@ -81,5 +174,14 @@
         private Button btnLoad;
         private DataGridView dgvItems;
         private TextBox textBox1;
+        private Label label1;
+        private Label label2;
+        private Label label3;
+        private Label label4;
+        private TextBox txtCode;
+        private TextBox txtName;
+        private TextBox txtCategory;
+        private TextBox txtPrice;
+        private Button btnAdd;
     }
 }
