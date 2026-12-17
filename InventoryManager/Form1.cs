@@ -64,12 +64,12 @@ namespace InventoryManager
                 // 실행할 SQL. 두 문장을 ;로 이어서 한 번에 실행한다.
                 // 1) Items 표에 새 품목을 넣는다. 단위는 'EA', 안전재고는 0으로 고정한다.
                 // 2) Stock 표에 그 품목의 재고 줄을 수량 0으로 만든다.
-                string sql = 
+                string sql =
                     "SET XACT_ABORT ON; " +  // 오류가 나면 바로 중단하고 롤백한다.
                     "BEGIN TRAN; " + // BEGIN TRAN : 여기서부터 한 묶음(트랜잭션)을 시작한다.
                     "INSERT INTO Items (ItemCode, ItemName, CategoryId, Unit, UnitPrice, SafetyStock)" +
                     "VALUES (@code, @name, @category, 'EA', @price, 0);" +
-                    "INSERT INTO Stock (ItemId, Quantity) VALUES (SCOPE_IDENTITY(), 0);"+
+                    "INSERT INTO Stock (ItemId, Quantity) VALUES (SCOPE_IDENTITY(), 0);" +
                     "COMMIT"; // COMMIT : 묶음 안의 SQL이 전부 성공했으면 DB에 확정한다.
 
                 // new SqlCommand(sql, conn) : 이 연결(conn)로 이 SQL(sql)을 실행할 명령을 만든다.
@@ -98,6 +98,62 @@ namespace InventoryManager
             {
                 // DB 오류가 아닌 다른 오류도 프로그램이 꺼지지 않게 보여 준다.
                 MessageBox.Show($"등록 실패: {ex.Message}");
+            }
+        }
+
+        private void btnIn_Click(object sender, EventArgs e)
+        {
+            // 품목코드나 수량이 비었으면 알림을 띄우고 멈춘다
+            if (txtCode.Text.Trim() == "" || txtQty.Text.Trim() == "")
+            {
+                MessageBox.Show("품목코드와 수량을 입력하세요.");
+                return;
+            }
+
+            // int.TryParse(수량 글자, out qty): 글자를 숫자로 바꿔 qty에 담는다. 숫자가 아니면 false
+            if (!int.TryParse(txtQty.Text.Trim(), out int qty) || qty <= 0)
+            {
+                MessageBox.Show("수량은 1 이상의 정수여야 합니다.");
+                return;
+            }
+
+            try
+            {
+                // Db.Open(): DB에 연결한다
+                using var conn = Db.Open();
+
+                string sql =
+                    "SET XACT_ABORT ON; BEGIN TRAN; " +
+                    // 재고 수량에 입고 수량을 더하고, 수정 시간을 지금으로 바꾼다
+                    "UPDATE Stock SET Quantity = Quantity + @qty, UpdatedAt = SYSDATETIME() " +
+                    "WHERE ItemId = (SELECT ItemId FROM Items WHERE ItemCode = @code); " +
+                    // 입고 기록을 한 줄 남긴다 (UserId 1 = admin)
+                    "INSERT INTO StockTransactions (ItemId, TxType, Quantity, UserId) " +
+                    "VALUES ((SELECT ItemId FROM Items WHERE ItemCode = @code), 'IN', @qty, 1); " +
+                    "COMMIT;";
+
+                // SqlCommand(sql, conn): 실행할 SQL과 연결을 묶는다
+                using var cmd = new SqlCommand(sql, conn);
+
+                // AddWithValue("@code", 품목코드): SQL의 @code 자리에 입력한 품목코드를 넣는다
+                cmd.Parameters.AddWithValue("@code", txtCode.Text.Trim());
+                // AddWithValue("@qty", qty): SQL의 @qty 자리에 숫자로 바꾼 수량을 넣는다
+                cmd.Parameters.AddWithValue("@qty", qty);
+
+                // ExecuteNonQuery(): SQL을 실행한다
+                cmd.ExecuteNonQuery();
+                MessageBox.Show("입고 완료!");
+            }
+            catch(SqlException ex) 
+            { 
+                if(ex.Number == 515)  // 515: 비어 있으면 안 되는 칸이 비었을 때 나는 오류 번호
+                {
+                    MessageBox.Show("없는 품목코드입니다.");
+                }
+                else
+                {
+                    MessageBox.Show($"입고 실패: {ex.Message}");
+                }
             }
         }
     }

@@ -41,6 +41,9 @@
             txtCategory = new TextBox();
             txtPrice = new TextBox();
             btnAdd = new Button();
+            label5 = new Label();
+            txtQty = new TextBox();
+            btnIn = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvItems).BeginInit();
             SuspendLayout();
             // 
@@ -72,7 +75,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(235, 115);
+            label1.Location = new Point(166, 117);
             label1.Name = "label1";
             label1.Size = new Size(55, 15);
             label1.TabIndex = 3;
@@ -82,7 +85,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(235, 146);
+            label2.Location = new Point(166, 148);
             label2.Name = "label2";
             label2.Size = new Size(55, 15);
             label2.TabIndex = 4;
@@ -91,7 +94,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(235, 179);
+            label3.Location = new Point(166, 181);
             label3.Name = "label3";
             label3.Size = new Size(55, 15);
             label3.TabIndex = 5;
@@ -100,7 +103,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(245, 211);
+            label4.Location = new Point(176, 213);
             label4.Name = "label4";
             label4.Size = new Size(31, 15);
             label4.TabIndex = 6;
@@ -108,35 +111,35 @@
             // 
             // txtCode
             // 
-            txtCode.Location = new Point(340, 112);
+            txtCode.Location = new Point(271, 114);
             txtCode.Name = "txtCode";
             txtCode.Size = new Size(100, 23);
             txtCode.TabIndex = 7;
             // 
             // txtName
             // 
-            txtName.Location = new Point(340, 146);
+            txtName.Location = new Point(271, 148);
             txtName.Name = "txtName";
             txtName.Size = new Size(100, 23);
             txtName.TabIndex = 8;
             // 
             // txtCategory
             // 
-            txtCategory.Location = new Point(340, 179);
+            txtCategory.Location = new Point(271, 181);
             txtCategory.Name = "txtCategory";
             txtCategory.Size = new Size(100, 23);
             txtCategory.TabIndex = 9;
             // 
             // txtPrice
             // 
-            txtPrice.Location = new Point(340, 208);
+            txtPrice.Location = new Point(271, 210);
             txtPrice.Name = "txtPrice";
             txtPrice.Size = new Size(100, 23);
             txtPrice.TabIndex = 10;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(466, 211);
+            btnAdd.Location = new Point(397, 213);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(75, 23);
             btnAdd.TabIndex = 11;
@@ -144,11 +147,40 @@
             btnAdd.UseVisualStyleBackColor = true;
             btnAdd.Click += btnAdd_Click;
             // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(408, 116);
+            label5.Name = "label5";
+            label5.Size = new Size(31, 15);
+            label5.TabIndex = 12;
+            label5.Text = "수량";
+            // 
+            // txtQty
+            // 
+            txtQty.Location = new Point(462, 113);
+            txtQty.Name = "txtQty";
+            txtQty.Size = new Size(100, 23);
+            txtQty.TabIndex = 13;
+            // 
+            // btnIn
+            // 
+            btnIn.Location = new Point(581, 113);
+            btnIn.Name = "btnIn";
+            btnIn.Size = new Size(75, 23);
+            btnIn.TabIndex = 14;
+            btnIn.Text = "입고";
+            btnIn.UseVisualStyleBackColor = true;
+            btnIn.Click += btnIn_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnIn);
+            Controls.Add(txtQty);
+            Controls.Add(label5);
             Controls.Add(btnAdd);
             Controls.Add(txtPrice);
             Controls.Add(txtCategory);
@@ -183,5 +215,8 @@
         private TextBox txtCategory;
         private TextBox txtPrice;
         private Button btnAdd;
+        private Label label5;
+        private TextBox txtQty;
+        private Button btnIn;
     }
 }
