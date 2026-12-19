@@ -44,6 +44,7 @@
             label5 = new Label();
             txtQty = new TextBox();
             btnIn = new Button();
+            btnOut = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvItems).BeginInit();
             SuspendLayout();
             // 
@@ -173,11 +174,22 @@
             btnIn.UseVisualStyleBackColor = true;
             btnIn.Click += btnIn_Click;
             // 
+            // btnOut
+            // 
+            btnOut.Location = new Point(581, 148);
+            btnOut.Name = "btnOut";
+            btnOut.Size = new Size(75, 23);
+            btnOut.TabIndex = 15;
+            btnOut.Text = "출고";
+            btnOut.UseVisualStyleBackColor = true;
+            btnOut.Click += btnOut_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnOut);
             Controls.Add(btnIn);
             Controls.Add(txtQty);
             Controls.Add(label5);
@@ -218,5 +230,6 @@
         private Label label5;
         private TextBox txtQty;
         private Button btnIn;
+        private Button btnOut;
     }
 }

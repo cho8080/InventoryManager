@@ -144,9 +144,9 @@ namespace InventoryManager
                 cmd.ExecuteNonQuery();
                 MessageBox.Show("입고 완료!");
             }
-            catch(SqlException ex) 
-            { 
-                if(ex.Number == 515)  // 515: 비어 있으면 안 되는 칸이 비었을 때 나는 오류 번호
+            catch (SqlException ex)
+            {
+                if (ex.Number == 515)  // 515: 비어 있으면 안 되는 칸이 비었을 때 나는 오류 번호
                 {
                     MessageBox.Show("없는 품목코드입니다.");
                 }
@@ -154,6 +154,62 @@ namespace InventoryManager
                 {
                     MessageBox.Show($"입고 실패: {ex.Message}");
                 }
+            }
+        }
+
+        private void btnOut_Click(object sender, EventArgs e)
+        {
+            // 품목코드나 수량이 비었으면 알림을 띄우고 멈춘다
+            if (txtCode.Text.Trim() == "" || txtQty.Text.Trim() == "")
+            {
+                MessageBox.Show("품목코드와 수량을 입력하세요.");
+                return;
+            }
+
+            // int.TryParse(수량 글자, out qty): 글자를 숫자로 바꿔 qty에 담는다. 숫자가 아니면 false
+            if (!int.TryParse(txtQty.Text.Trim(), out int qty) || qty <= 0)
+            {
+                MessageBox.Show("수량은 1 이상의 정수여야 합니다.");
+                return;
+            }
+
+            try
+            {
+                // Db.Open(): DB에 연결한다
+                using var conn = Db.Open();
+
+                string sql =
+                    "SET XACT_ABORT ON; BEGIN TRAN; " +
+                    // 재고 수량에 출고 수량을 더하고, 수정 시간을 지금으로 바꾼다
+                    "UPDATE Stock SET Quantity = Quantity - @qty, UpdatedAt = SYSDATETIME() " +
+                    "WHERE ItemId = (SELECT ItemId FROM Items WHERE ItemCode = @code); " +
+                    // 출고 기록을 한 줄 남긴다 (UserId 1 = admin)
+                    "INSERT INTO StockTransactions (ItemId, TxType, Quantity, UserId) " +
+                    "VALUES ((SELECT ItemId FROM Items WHERE ItemCode = @code), 'OUT', @qty, 1); " +
+                    "COMMIT;";
+
+                // SqlCommand(sql, conn): 실행할 SQL과 연결을 묶는다
+                using var cmd = new SqlCommand(sql, conn);
+
+                // AddWithValue("@code", 품목코드): SQL의 @code 자리에 입력한 품목코드를 넣는다
+                cmd.Parameters.AddWithValue("@code", txtCode.Text.Trim());
+                // AddWithValue("@qty", qty): SQL의 @qty 자리에 숫자로 바꾼 수량을 넣는다
+                cmd.Parameters.AddWithValue("@qty", qty);
+
+                // ExecuteNonQuery(): SQL을 실행한다
+                cmd.ExecuteNonQuery();
+                MessageBox.Show("출고 완료!");
+            }
+            catch (SqlException ex)
+            {
+                // 547: CHECK 규칙(수량 0 이상)을 어김 = 재고보다 많이 꺼내려 함
+                if (ex.Number == 547)
+                    MessageBox.Show("재고가 부족합니다.");
+                // 515: 비면 안 되는 칸이 빔 = 없는 품목코드
+                else if (ex.Number == 515)
+                    MessageBox.Show("없는 품목코드입니다.");
+                else
+                    MessageBox.Show("출고 실패: " + ex.Message); 
             }
         }
     }
